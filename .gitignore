@@ -1,0 +1,10 @@
+documentos/*
+vendor/*
+libs/*
+img/*
+revolution/*
+.env
+.htaccess
+class/helpers/storage/logs/*.log
+public/*
+class/pdf/documentos/*

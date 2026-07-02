@@ -1,0 +1,155 @@
+<?php
+ini_set('display_errors', 1);
+ini_set('display_startup_errors', 1);
+error_reporting(E_ALL);
+
+//Desactiva todos las notificaciones de error de PHP
+//error_reporting(0);
+
+require '../class/conexion.php';
+require '../class/funciones.php';
+require '../class/var_sesion.php';
+
+//require '../class/fetch_temarios_revisor.php';
+
+global $id_user;
+global $nom_user; 
+global $rol_user;   
+
+//Tipos de roll de usuario -> 1 = Administrador, 2 = Control Esc, 3 = Informes, 4 = participantes, 5 = Exp Especialistas, 6 = Coordinación, 7 = Dirección, 8 = Responsable Catalogo
+if($id_user == null || $id_user == '' || $nom_user == null || $nom_user == '' || $rol_user == 3 || $rol_user == 4 || $rol_user == 5|| $rol_user == 6 || $rol_user == 7){  //Validacion de roles
+    header("Location: ../index.php");                     //Direccionando a index
+    die();                                             
+}  
+
+?>
+<!doctype html>
+<html class="no-js" lang="es">
+    <head>
+        <title>Áreas Diplomados</title>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="author" content="ThemeZaa">
+        <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1" />
+        <!-- favicon icon -->
+        <link rel="shortcut icon" href="../img/favicon_0.ico" type="image/vnd.microsoft.icon" />
+
+        <!-- style sheets and font icons  -->
+        <link rel="stylesheet" type="text/css" href="../css/font-icons.min.css">
+        <link rel="stylesheet" type="text/css" href="../css/theme-vendors.min.css">
+        <link rel="stylesheet" type="text/css" href="../css/style.css" />
+        <link rel="stylesheet" type="text/css" href="../css/responsive.css" />
+        <!-- Bootstrap -->
+        <link href="../libs/bootstrap5.2.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous">
+        <!-- Jquery -->
+        <script src="../libs/jquery/jquery_3-6-0.js"></script>
+        <!-- animate -->
+        <link rel="stylesheet" href="../libs/animate/animate.min.css"/>
+        <!-- SweetAlert -->
+        <script src="../libs/sweetalert/sweetalert2-v11_12_3.js"></script>
+
+
+    </head>
+    <body data-mobile-nav-style="classic">
+        <header>
+            <!-- start navigation -->
+            <nav class="navbar navbar-expand-lg navbar-dark legales fixed-top header-reverse-scroll">
+                <div class="container-lg nav-header-container">
+                    <div class="col-auto col-sm-6 col-lg-2 mr-auto pl-lg-0">
+                        <a class="navbar-brand" href="../index.php">
+                            <img src="../img/DGTIC_blanco.png" alt="">
+                        </a>
+                    </div>
+                    <span hidden  class="text-encabezado">Dirección de Docencia en <br> Tecnologías de Información y Comunicación</span>
+                    <div class="col-auto menu-order px-lg-0 ml-auto">
+                        <button class="navbar-toggler float-right" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-label="Toggle navigation">
+                            <span class="navbar-toggler-line"></span>
+                            <span class="navbar-toggler-line"></span>
+                            <span class="navbar-toggler-line"></span>
+                            <span class="navbar-toggler-line"></span>
+                        </button>
+                        <div class="collapse navbar-collapse" id="navbarNav">
+                            <ul class="navbar-nav alt-font">
+                                <li class="nav-item dropdown megamenu"> 
+                                    <a href="../class/cerrar_sesion.php" class="nav-link menu-link">Cerrar Sesión</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </header>
+        <!-- end header -->
+
+        <!-- Sección --> 
+        <section id="ourfaq" class="position-relative padding">
+           <div class="container">
+               <div class="row justify-content-center">
+                   <div class="col-md-12 text-center animate__animated animate__fadeInDown position-relative bg-white py-3">
+                       <h2 class="heading bottom40 darkcolor font-light2">
+                        <span class="font-normal">Áreas Diplomados</span> 
+                           <span class="divider-center"></span>
+                       </h2>
+                       <div class="col-md-8 offset-md-2 heading_space">
+                           <p></p>
+                       </div>
+                       <a href="menu_temarios.php" class="btn btn-link position-absolute url_hiden" style="right: 0; top: 50%; transform: translateY(-50%); color: #004179">Regresar</a>
+                   </div>
+               </div>
+           </div>
+           <div class="container px-4 mt-5">
+               <div class="row justify-content-center">
+                   <div class="col-md-8">
+                        <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                            <h4 class="mb-4"> </h4>
+                            <button id="areaBtn" class="btn btn btn-outline-secondary btn-sm mb-4">
+                                <i class="fa fa-plus"></i> Agregar
+                            </button>
+                        </div>
+                       <div class="card">                           
+                           <div class="table-responsive p-0">
+                               <table class="table mb-0" id="tablaAreas">
+                                   <thead>
+                                       <tr class="table-light">
+                                           <th class="text-center">ID</th>
+                                           <th class="text-left">Nombre área</th>
+                                           <th class="text-center">Acciones</th>
+                                       </tr>
+                                   </thead>
+                                   <tbody>
+                                   </tbody>
+                               </table>
+                           </div>
+                       </div>
+                   </div>
+               </div>
+           </div>
+        </section>
+        <!-- End Section -->
+        <!-- start footer -->
+       <footer class="space">
+            <div class="container-fluid pb-0 mt-1 foot">
+                <div class="container">
+                    <br><br><center>Dirección de Docencia en Tecnologías de Información y Comunicación. <br>Derechos reservados 2025  ©</center><br><br>
+                    </div>
+                </div>
+           
+        </footer>
+        <!-- end footer -->
+        <!-- start scroll to top -->
+        <a class="scroll-top-arrow" href="javascript:void(0);"><i class="feather icon-feather-arrow-up"></i></a>
+        <!-- end scroll to top -->
+        
+        <!-- Bootstrap -->
+        <script src="../libs/bootstrap5.2.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4" crossorigin="anonymous"></script>
+        <script src="../libs/bootstrap5.2.3/dist/js/bootstrap.min.js" integrity="sha384-cuYeSxntonz0PPNlHhBs68uyIAVpIIOZZ5JqeqvYYIcEL727kskC66kF92t6Xl2V" crossorigin="anonymous"></script>
+
+        <!-- JQuery -->
+        <script type="text/javascript" src="../js/jquery.min.js"></script>
+        <!-- javascript -->
+        <script type="text/javascript" src="../js/theme-vendors.min.js"></script>
+        <script type="text/javascript" src="../js/main.js"></script>
+        <script type="text/javascript" src="../js/validate/js_editar_areas.js"></script>
+        
+    </body>
+</html>

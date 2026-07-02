@@ -1,0 +1,7 @@
+APP_NAME=
+APP_ENV=
+DB_HOST=
+DB_USER=
+DB_PASS=
+DB_NAME=
+BASE_URL=http://localhost/crm/

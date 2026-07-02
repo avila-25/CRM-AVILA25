@@ -1,0 +1,171 @@
+<div class="row" id="secc_tema_'+cont+'">
+    <div class="col-md-12 col-sm-12" style="margin-top: -5px;">
+        <div class="form-group bottom20 d-flex justify-content-between align-items-center">
+            <h5 style="margin: 0;">Tema #'+cont+':</h5>
+            <button type="button" id="btn_eliminar" value="">
+                <i class="fas fa-trash"></i>
+            </button>
+        </div>
+    </div>
+    <div class="col-md-6 col-sm-12" style="margin-top: -5px;">
+        <div class="form-group bottom20">
+            <label>Área Temática:</label>
+            <select class="text_lista input_area_tematica" id="area_tematica_'+cont+'">
+                <option selected="" disabled="" value="">Elija una opción</option>
+
+            </select> 
+        </div>
+    </div>
+    <div class="col-md-6 col-sm-12" style="margin-top: -5px;">
+        <div class="form-group bottom20">
+            <label>Área Temática:</label>
+            <select class="text_lista input_curso_diplomado" id="curso_diplomado_'+cont+'">
+                <option selected="" disabled="" value="">Elija una opción</option>
+
+            </select> 
+        </div>
+    </div>
+    <div class="col-md-4 col-sm-12" style="margin-top: -5px;">
+        <div class="form-group bottom20">
+            <label>Versión</label>
+            <input class="form-control" type="text" id="version_'+cont+'" >
+        </div>
+    </div>
+    <div class="col-md-4 col-sm-12" style="margin-top: -5px;">
+        <div class="form-group bottom20">
+            <label>Nivel</label>
+            <select class="text_lista" id="nivel_'+cont+'">
+                <option selected="" disabled="" value="">Elija una opción</option>
+
+            </select> 
+        </div>
+    </div>
+
+    <div class="col-md-4 col-sm-12" style="margin-top: -5px;">
+        <div class="form-group" style="margin-bottom: 5px;">
+            <label>Sistema Operativo:</label>
+        </div>
+        <div class="form-group bottom20 form-check form-check-inline">
+            <input type="checkbox" name="so'+cont+'[]" id="check_windows_'+cont+'" value="Windows">
+            <label class="form-check-label">Windows &nbsp;&nbsp;&nbsp;</label>
+            <input type="checkbox" name="so'+cont+'[]" id="check_linux_'+cont+'" value="Linux">
+            <label class="form-check-label">Linux &nbsp;&nbsp;&nbsp;</label>
+            <input  type="checkbox" name="so'+cont+'[]" id="check_mac_'+cont+'" value="Mac">
+            <label class="form-check-label">Mac &nbsp;&nbsp;&nbsp;</label>
+        </div>
+    </div>
+</div>
+
+
+
+<div class="row" id="seccion_cursos_extra_'+total_hijos+'">
+    <div class="col-md-12 col-sm-12" style="    border-top: 1px dotted #004179; border-width: 3px;">
+        <div class="form-group bottom20 d-flex justify-content-between align-items-center">
+            <h5 style="padding-top: 2rem;">Curso #1:</h5>
+            <button type="button" id="btn_eliminar_curso_extra">
+                <i class="fas fa-trash"></i> <!-- Ícono de bote de basura -->
+            </button>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-12" style="margin-top: -5px;">
+        <div class="form-group bottom20">
+            <label> <b class="color_rojo">*</b> Curso extracurricular:</label>
+            <input class="form-control" type="text" id="nom_curso_extra_'+total_hijos+'" placeholder="Nombre del curso">
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-12" style="margin-top: -5px;">
+        <div class="form-group bottom20">
+            <label> <b class="color_rojo">*</b> Año:</label>
+            <!--
+            <input class="form-control" type="number" min="1950" max="2080" id="anio_curso">
+            -->
+            <select class="form-control" id="anio_curso_'+total_hijos+'">
+                <!-- Las opciones se agregarán dinámicamente mediante JavaScript -->
+            </select>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-12" style="margin-top: -5px;">
+        <div class="form-group bottom20">
+            <label> <b class="color_rojo">*</b> Tipo de curso:</label>
+            <select class="text_lista" id="tipo_curso_'+total_hijos+'">
+                <option value="" selected disabled> Elige una opción...</option>
+                <option value="Técnico">Técnico</option>
+                <option value="Formación docente">Formación docente</option>
+                <option value="Derechos humanos y equidad de género">Derechos humanos y equidad de género</option>
+            </select> 
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-12" style="margin-top: -5px;">
+        <div class="form-group bottom20">
+            <label> <b class="color_rojo">*</b> Documento obtenido</label>
+            <input type="file" name="doc_curso" id="file_curso_extra_'+total_hijos+'" accept=".pdf" class="w-100" style="color:#2e4de4; margin-bottom: 1rem;">
+        </div>
+    </div>
+</div>
+
+
+<div class="row" id="seccion_certificacion_'+total_hijos+'">
+    <div class="col-md-12 col-sm-12" style="margin-top: -5px;">
+        <div class="form-group bottom20 d-flex justify-content-between align-items-center">
+            <h5 style="margin: 0;">Certificación #1:</h5>
+            <button type="button" id="btn_eliminar_certificacion">
+                <i class="fas fa-trash"></i> <!-- Ícono de bote de basura -->
+            </button>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-12" style="margin-top: -5px;">
+        <div class="form-group bottom20">
+            <label>Nombre del certificado:</label>
+            <input class="form-control" type="text" id="nom_certificado_'+total_hijos+'" placeholder="Nombre del curso">
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-12" style="margin-top: -5px;">
+        <div class="form-group bottom20">
+            <label>Año del certificado:</label>
+            <input class="form-control" type="number" min="1950" max="2080" id="anio_certificado_'+total_hijos+'">
+        </div>
+    </div>
+    <div class="col-md-6 col-sm-12" style="margin-top: -5px;">
+        <div class="form-group bottom20">
+            <label>Documento obtenido</label>
+            <input type="file" name="doc_certificado_'+total_hijos+'" id="file_certificacion_+'total_hijos'+" accept=".pdf" class="w-100" style="color:#2e4de4; margin-bottom: 1rem;">
+        </div>
+    </div>
+</div>
+
+
+
+<div class="row" id="seccion_exp_prof_'+total_hijos+'">
+    <div class="col-md-12 col-sm-12" style="margin-top: -5px;">
+        <div class="form-group bottom20 d-flex justify-content-between align-items-center">
+            <h5 style="margin: 0;">#'+total_hijos+':</h5>
+            <button type="button" id="btn_eliminar_exp_prof">
+                <i class="fas fa-trash"></i> 
+            </button>
+        </div>
+    </div>
+    <div class="col-md-12 col-sm-12" style="margin-top: -5px;">
+        <div class="form-group bottom20">
+            <label> <b class="color_rojo">*</b> Nombre de la Institución</label>
+            <input class="form-control" type="text" id="institucion_'+total_hijos+'" >
+        </div>
+    </div>
+    <div class="col-md-6 col-sm-12" style="margin-top: -5px;">
+        <div class="form-group bottom20">
+            <label> <b class="color_rojo">*</b> Periodo</label>
+            <input class="form-control" type="text" id="periodo_'+total_hijos+'" >
+        </div>
+    </div>
+    <div class="col-md-6 col-sm-12" style="margin-top: -5px;">
+        <div class="form-group bottom20">
+            <label> <b class="color_rojo">*</b> Cargo</label>
+            <input class="form-control" type="text" id="cargo_'+total_hijos+'" >
+        </div>
+    </div>
+    <div class="col-md-12 col-sm-12" style="margin-top: -5px;">
+        <div class="form-group bottom20">
+            <label> <b class="color_rojo">*</b> Actividades principales:</label>
+            <textarea class="form-control" type="text" id="recursos_tecnicos_'+total_hijos+'"></textarea>
+        </div>
+    </div>
+</div>
